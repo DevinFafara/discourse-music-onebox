@@ -1,0 +1,74 @@
+.music-onebox {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 10px 12px;
+  background: var(--d-post-aside-background);
+  border-left: var(--d-post-aside-border);
+  border-radius: var(--d-border-radius);
+
+  .music-onebox-cover {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: calc(var(--d-border-radius) / 2);
+  }
+
+  .music-onebox-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    min-width: 0;
+  }
+
+  .music-onebox-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15em;
+    min-width: 0;
+  }
+
+  .music-onebox-platforms {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  .music-onebox-platform-link {
+    display: inline-flex;
+    opacity: 0.7;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .music-onebox-platform-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+  }
+
+  .music-onebox-album {
+    font-weight: 700;
+    color: var(--primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .music-onebox-artist {
+    color: var(--primary-high);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .music-onebox-year {
+    font-size: var(--font-down-1);
+    color: var(--primary-medium);
+  }
+}
