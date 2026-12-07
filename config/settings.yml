@@ -1,0 +1,3 @@
+plugins:
+  music_onebox_enabled:
+    default: true

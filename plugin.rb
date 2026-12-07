@@ -6,6 +6,8 @@
 # authors: devinfafara
 # url: https://github.com/devinfafara/discourse-music-onebox
 
+enabled_site_setting :music_onebox_enabled
+
 register_asset "stylesheets/music-onebox.scss"
 
 after_initialize do

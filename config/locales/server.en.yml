@@ -1,0 +1,3 @@
+en:
+  site_settings:
+    music_onebox_enabled: "Display album links from Deezer, Apple Music, Spotify, Bandcamp and Qobuz as a uniform card. Posts already published keep their current rendering until they are rebuilt."

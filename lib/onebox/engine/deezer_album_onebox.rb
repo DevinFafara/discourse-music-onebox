@@ -15,7 +15,7 @@ module Onebox
       end
 
       def self.matches_path(path)
-        path.match?(ALBUM_PATH)
+        SiteSetting.music_onebox_enabled && path.match?(ALBUM_PATH)
       end
 
       def to_html

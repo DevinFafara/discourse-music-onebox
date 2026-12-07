@@ -45,17 +45,23 @@ Ces dépendances non-officielles (Qobuz, Bandcamp, la page d'embed Spotify) peuv
 
 ## Installation (forum de production)
 
-1. Ajouter le repo Git du plugin dans `containers/app.yml`, section `hooks > after_code > exec > cmd` :
+1. Dans `containers/app.yml`, section `hooks > after_code`, ajouter la ligne `git clone` du plugin sous celle de `docker_manager`, dans le bloc existant :
    ```yaml
-   - exec:
-       cd: $home/plugins
-       cmd:
-         - git clone https://github.com/devinfafara/discourse-music-onebox.git
+   hooks:
+     after_code:
+       - exec:
+           cd: $home/plugins
+           cmd:
+             - git clone https://github.com/discourse/docker_manager.git
+             - git clone https://github.com/devinfafara/discourse-music-onebox.git
    ```
-2. Reconstruire le container :
+   Le dépôt est public : aucun token n'est nécessaire.
+2. Reconstruire le container depuis le dossier d'installation de Discourse :
    ```
-   ./launcher rebuild app
+   cd /var/discourse && ./launcher rebuild app
    ```
+
+Le plugin est actif dès le rebuild terminé. Il se désactive sans rebuild dans Admin > Paramètres, réglage `music_onebox_enabled`. Les posts déjà publiés gardent leur rendu (voir « Note sur le cache »).
 
 ## Installation en dev local
 
@@ -63,4 +69,15 @@ Copier (ou lier) le dossier du plugin dans `plugins/` du checkout Discourse, pui
 
 ## Note sur le cache
 
-Discourse met en cache le rendu d'un onebox par URL pendant 24h. Après une mise à jour de ce plugin, les liens déjà partagés récemment garderont leur ancien rendu jusqu'à expiration du cache (ou jusqu'à invalidation manuelle) — ce n'est pas un bug.
+Le rendu d'un onebox est enregistré dans le HTML du post au moment de sa publication. Après l'installation ou une mise à jour du plugin :
+
+- **Les posts déjà publiés gardent leur ancien rendu**, sans limite de durée. Pour les mettre à jour : modifier le post, utiliser « Reconstruire le HTML » dans le menu admin du post, ou en masse :
+  ```
+  cd /var/discourse && ./launcher enter app
+  rake posts:rebake_match["deezer.com/album"]
+  ```
+  (à répéter pour `music.apple.com`, `open.spotify.com/album`, `bandcamp.com/album`, `open.qobuz.com/album`).
+- **Un nouveau post contenant une URL déjà vue** dans les dernières 24h réutilise le rendu en cache.
+- Un échec de rendu est mis en cache 1h, un rendu vide 1 minute : retester immédiatement la même URL ne prouve rien.
+
+Pour tester juste après une installation, poster un lien d'album qui n'a jamais été partagé.
